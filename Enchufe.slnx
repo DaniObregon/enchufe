@@ -2,7 +2,13 @@
   <Folder Name="/src/">
     <Project Path="src/Enchufe.Api/Enchufe.Api.csproj" />
     <Project Path="src/Enchufe.AppHost/Enchufe.AppHost.csproj" />
+    <Project Path="src/Enchufe.Domain/Enchufe.Domain.csproj" />
+    <Project Path="src/Enchufe.Infrastructure/Enchufe.Infrastructure.csproj" />
     <Project Path="src/Enchufe.ServiceDefaults/Enchufe.ServiceDefaults.csproj" />
     <Project Path="src/Enchufe.Web/Enchufe.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Enchufe.IntegrationTests/Enchufe.IntegrationTests.csproj" />
+    <Project Path="tests/Enchufe.UnitTests/Enchufe.UnitTests.csproj" />
   </Folder>
 </Solution>
