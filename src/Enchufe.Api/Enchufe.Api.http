@@ -1,0 +1,5 @@
+@Enchufe.Api_HostAddress = http://localhost:5186
+
+GET {{Enchufe.Api_HostAddress}}/health
+
+###

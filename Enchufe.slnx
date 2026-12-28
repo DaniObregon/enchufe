@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Enchufe.Api/Enchufe.Api.csproj" />
+    <Project Path="src/Enchufe.AppHost/Enchufe.AppHost.csproj" />
+    <Project Path="src/Enchufe.ServiceDefaults/Enchufe.ServiceDefaults.csproj" />
+    <Project Path="src/Enchufe.Web/Enchufe.Web.csproj" />
+  </Folder>
+</Solution>

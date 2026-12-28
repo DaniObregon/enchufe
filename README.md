@@ -27,6 +27,24 @@ Enchufe.Web ──HTTP──► Enchufe.Api ─┘◄─┘
                       PostgreSQL
 ```
 
+### Capas
+
+Enchufe sigue una **Clean Architecture simplificada**: las dependencias apuntan hacia el dominio, que no conoce ni la base de datos ni Stripe.
+
+| Proyecto | Responsabilidad | Depende de |
+|---|---|---|
+| `Enchufe.Domain` *(pendiente)* | Entidades, reglas de negocio e interfaces, como `IPaymentGateway` | Nada |
+| `Enchufe.Infrastructure` *(pendiente)* | EF Core, PostgreSQL y Stripe | Domain |
+| `Enchufe.Api` | Endpoints, webhooks y simulador de carga | Domain, Infrastructure |
+| `Enchufe.Web` | Pantallas en Blazor; habla con la API por HTTP | Solo la API, por HTTP |
+
+Dos proyectos de Aspire dan soporte y no contienen lógica de negocio:
+
+- `Enchufe.AppHost` arranca y conecta todos los servicios en local.
+- `Enchufe.ServiceDefaults` aporta a la API y a la web telemetría, comprobaciones de salud y reintentos.
+
+**¿Por qué así?** Las reglas de cobro se pueden probar sin base de datos ni Stripe, y cambiar de pasarela solo afecta a Infrastructure. Se evita dividir en microservicios porque el tamaño del proyecto no lo justifica.
+
 ## Decisiones de diseño
 
 - **Dinero en céntimos enteros**, para evitar errores de redondeo.
