@@ -33,8 +33,8 @@ Enchufe sigue una **Clean Architecture simplificada**: las dependencias apuntan 
 
 | Proyecto | Responsabilidad | Depende de |
 |---|---|---|
-| `Enchufe.Domain` *(pendiente)* | Entidades, reglas de negocio e interfaces, como `IPaymentGateway` | Nada |
-| `Enchufe.Infrastructure` *(pendiente)* | EF Core, PostgreSQL y Stripe | Domain |
+| `Enchufe.Domain` | Entidades, reglas de negocio e interfaces, como `IPaymentGateway` | Nada |
+| `Enchufe.Infrastructure` *(aún vacío)* | EF Core, PostgreSQL y Stripe | Domain |
 | `Enchufe.Api` | Endpoints, webhooks y simulador de carga | Domain, Infrastructure |
 | `Enchufe.Web` | Pantallas en Blazor; habla con la API por HTTP | Solo la API, por HTTP |
 
@@ -57,10 +57,19 @@ Dos proyectos de Aspire dan soporte y no contienen lógica de negocio:
 
 .NET 10 · ASP.NET Core Minimal APIs · Blazor · MudBlazor · Entity Framework Core · PostgreSQL · Stripe · Aspire · Docker · xUnit · Testcontainers · Playwright · Azure Pipelines
 
+## Ejecutar en local
+
+Requisitos: .NET 10 SDK y Docker.
+
+```bash
+dotnet run --project src/Enchufe.AppHost --launch-profile https   # arranca todo
+dotnet test                                                       # pruebas
+```
+
 ## Progreso
 
 - [x] Alcance y [bocetos de pantallas](docs/bocetos.md)
-- [ ] Esqueleto de la solución
+- [x] Esqueleto de la solución
 - [ ] Estaciones y cargadores
 - [ ] Guardar la tarjeta
 - [ ] Reserva, carga simulada y cobro

@@ -12,6 +12,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Enchufe.ServiceDefaults\Enchufe.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\Enchufe.Domain\Enchufe.Domain.csproj" />
+    <ProjectReference Include="..\Enchufe.Infrastructure\Enchufe.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
