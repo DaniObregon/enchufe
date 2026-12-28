@@ -70,7 +70,7 @@ make test   # pruebas
 
 - [x] Alcance y [bocetos de pantallas](docs/bocetos.md)
 - [x] Esqueleto de la solución
-- [ ] Estaciones y cargadores
+- [x] Estaciones y cargadores
 - [ ] Guardar la tarjeta
 - [ ] Reserva, carga simulada y cobro
 - [ ] Webhooks
