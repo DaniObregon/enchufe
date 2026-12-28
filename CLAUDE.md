@@ -7,7 +7,7 @@ Enchufe is a Blazor web app for charging electric cars: it authorizes a maximum 
 ## Commands
 
 ```bash
-dotnet run --project src/Enchufe.AppHost --launch-profile https   # API + web + Aspire dashboard (login URL is printed)
+make dev                                                           # API + web + Postgres + Aspire dashboard (login URL is printed); needs Docker
 dotnet build
 dotnet test
 dotnet test tests/Enchufe.UnitTests                                # one project
