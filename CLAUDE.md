@@ -10,6 +10,7 @@ Enchufe is a Blazor web app for charging electric cars: it authorizes a maximum 
 make dev                                                           # API + web + Postgres + Aspire dashboard (login URL is printed); needs Docker
 dotnet build
 dotnet test
+make migration name=NombreDelCambio                                # new EF Core migration (needs the dotnet-ef tool)
 dotnet test tests/Enchufe.UnitTests                                # one project
 dotnet test tests/Enchufe.UnitTests --filter "FullyQualifiedName~CalculadoraImporteTests"   # one class or test
 ```
@@ -26,6 +27,8 @@ Simplified Clean Architecture, with dependencies pointing at the domain:
 - `Enchufe.Web` (Blazor, interactive server) must not reference Domain or Infrastructure; it reaches the API over HTTP.
 
 `Enchufe.AppHost` starts the services and `Enchufe.ServiceDefaults` gives the API and the web telemetry, service discovery, HTTP resilience and the `/health` and `/alive` endpoints, which are mapped only in Development.
+
+In Development the API applies pending EF Core migrations at startup. Sample data lives in `DatosDeEjemplo` and is part of the migrations, so changing it needs a new one. Integration tests use `ApiFactory`, which runs the API against a real Postgres through Testcontainers and needs Docker.
 
 ## Aspire 17 specifics
 
