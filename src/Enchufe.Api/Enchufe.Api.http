@@ -1,5 +1,13 @@
-@Enchufe.Api_HostAddress = http://localhost:5186
+@api = https://localhost:7016
 
-GET {{Enchufe.Api_HostAddress}}/health
+### Salud
+GET {{api}}/health
 
-###
+### Lista de estaciones
+GET {{api}}/estaciones
+
+### Una estación con sus cargadores
+GET {{api}}/estaciones/1
+
+### Una estación que no existe (404)
+GET {{api}}/estaciones/999

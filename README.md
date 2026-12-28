@@ -62,15 +62,15 @@ Dos proyectos de Aspire dan soporte y no contienen lógica de negocio:
 Requisitos: .NET 10 SDK y Docker.
 
 ```bash
-dotnet run --project src/Enchufe.AppHost --launch-profile https   # arranca todo
-dotnet test                                                       # pruebas
+make dev    # arranca todo
+make test   # pruebas
 ```
 
 ## Progreso
 
 - [x] Alcance y [bocetos de pantallas](docs/bocetos.md)
 - [x] Esqueleto de la solución
-- [ ] Estaciones y cargadores
+- [x] Estaciones y cargadores
 - [ ] Guardar la tarjeta
 - [ ] Reserva, carga simulada y cobro
 - [ ] Webhooks

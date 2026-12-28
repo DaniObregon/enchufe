@@ -16,4 +16,8 @@
     <ProjectReference Include="..\Enchufe.Infrastructure\Enchufe.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Aspire.Npgsql.EntityFrameworkCore.PostgreSQL" Version="17.0.2" />
+  </ItemGroup>
+
 </Project>
