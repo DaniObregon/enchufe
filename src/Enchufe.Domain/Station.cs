@@ -1,0 +1,11 @@
+namespace Enchufe.Domain;
+
+public class Station
+{
+    public int Id { get; init; }
+    public required string Name { get; set; }
+    public required string Address { get; set; }
+    public double Latitude { get; set; }
+    public double Longitude { get; set; }
+    public List<Charger> Chargers { get; } = [];
+}

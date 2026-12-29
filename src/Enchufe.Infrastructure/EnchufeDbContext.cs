@@ -5,26 +5,26 @@ namespace Enchufe.Infrastructure;
 
 public class EnchufeDbContext(DbContextOptions<EnchufeDbContext> options) : DbContext(options)
 {
-    public DbSet<Estacion> Estaciones => Set<Estacion>();
-    public DbSet<Cargador> Cargadores => Set<Cargador>();
+    public DbSet<Station> Stations => Set<Station>();
+    public DbSet<Charger> Chargers => Set<Charger>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<Estacion>(estacion =>
+        modelBuilder.Entity<Station>(station =>
         {
-            estacion.Property(e => e.Nombre).HasMaxLength(100);
-            estacion.Property(e => e.Direccion).HasMaxLength(200);
-            estacion.HasMany(e => e.Cargadores).WithOne().HasForeignKey(c => c.EstacionId);
+            station.Property(e => e.Name).HasMaxLength(100);
+            station.Property(e => e.Address).HasMaxLength(200);
+            station.HasMany(e => e.Chargers).WithOne().HasForeignKey(c => c.StationId);
         });
 
-        modelBuilder.Entity<Cargador>(cargador =>
+        modelBuilder.Entity<Charger>(charger =>
         {
-            cargador.Property(c => c.Nombre).HasMaxLength(50);
-            cargador.Property(c => c.PotenciaKw).HasPrecision(5, 1);
-            cargador.Property(c => c.Estado).HasConversion<string>().HasMaxLength(20);
-            cargador.HasIndex(c => new { c.EstacionId, c.Nombre }).IsUnique();
+            charger.Property(c => c.Name).HasMaxLength(50);
+            charger.Property(c => c.PowerKw).HasPrecision(5, 1);
+            charger.Property(c => c.Status).HasConversion<string>().HasMaxLength(20);
+            charger.HasIndex(c => new { c.StationId, c.Name }).IsUnique();
         });
 
-        DatosDeEjemplo.Agregar(modelBuilder);
+        SampleData.Add(modelBuilder);
     }
 }

@@ -5,7 +5,7 @@ namespace Enchufe.IntegrationTests;
 public class HealthTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
     [Fact]
-    public async Task La_api_responde_que_esta_sana()
+    public async Task The_api_reports_healthy()
     {
         var response = await factory.CreateClient().GetAsync("/health");
 

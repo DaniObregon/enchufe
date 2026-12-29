@@ -1,0 +1,124 @@
+@page "/"
+@using Enchufe.Web.Stations
+@using Polly
+@inject StationsClient Api
+@inject ILogger<Stations> Logger
+
+<PageTitle>Estaciones · Enchufe</PageTitle>
+
+<MudText Typo="Typo.h4" HtmlTag="h1" Class="mb-1">Estaciones</MudText>
+<MudText Class="mb-6">Elige una estación para ver sus cargadores.</MudText>
+
+@if (failed)
+{
+    <MudAlert Severity="Severity.Error" Class="mb-4">
+        No hemos podido cargar los datos. Recarga la página para volver a intentarlo.
+    </MudAlert>
+}
+
+@if (StationList is null)
+{
+    if (!failed)
+    {
+        <MudProgressLinear Indeterminate="true" aria-label="Cargando estaciones" />
+    }
+}
+else
+{
+    <MudExpansionPanels>
+        @foreach (var station in StationList)
+        {
+            <MudExpansionPanel @key="station.Id" ExpandedChanged="expanded => OnExpandedChanged(station.Id, expanded)">
+                <TitleContent>
+                    <div class="d-flex align-center justify-space-between gap-4">
+                        <div>
+                            <MudText Typo="Typo.h6" HtmlTag="h2">@station.Name</MudText>
+                            <MudText Typo="Typo.body2">@station.Address</MudText>
+                        </div>
+                        <MudChip T="string" Size="Size.Small" Color="@(station.AvailableChargers > 0 ? Color.Success : Color.Default)">
+                            @station.AvailableChargers/@station.TotalChargers libres
+                        </MudChip>
+                    </div>
+                </TitleContent>
+                <ChildContent>
+                    @if (details.TryGetValue(station.Id, out var detail))
+                    {
+                        @foreach (var charger in detail.Chargers)
+                        {
+                            <div class="d-flex align-center justify-space-between py-2">
+                                <MudText>
+                                    <strong>@charger.Name</strong> · @charger.PowerKw.ToString("0.#") kW · @((charger.CentsPerKwh / 100m).ToString("0.00")) €/kWh
+                                </MudText>
+                                <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Color="StatusColor(charger.Status)">@StatusText(charger.Status)</MudChip>
+                            </div>
+                        }
+                    }
+                    else if (!failed)
+                    {
+                        <MudProgressLinear Indeterminate="true" aria-label="Cargando cargadores" />
+                    }
+                </ChildContent>
+            </MudExpansionPanel>
+        }
+    </MudExpansionPanels>
+}
+
+@code {
+    private readonly Dictionary<int, StationDetail> details = [];
+    private bool failed;
+
+    // Kept from prerendering to the interactive connection, so the list is not requested twice.
+    [PersistentState]
+    public List<StationSummary>? StationList { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (StationList is null)
+        {
+            await TryLoad(async () => StationList = await Api.ListAsync());
+        }
+    }
+
+    private async Task OnExpandedChanged(int id, bool expanded)
+    {
+        if (expanded)
+        {
+            await TryLoad(async () =>
+            {
+                if (await Api.GetAsync(id) is { } detail)
+                {
+                    details[id] = detail;
+                }
+            });
+        }
+    }
+
+    private async Task TryLoad(Func<Task> load)
+    {
+        try
+        {
+            failed = false;
+            await load();
+        }
+        catch (Exception ex) when (ex is HttpRequestException or ExecutionRejectedException)
+        {
+            Logger.LogError(ex, "Failed to call the stations API");
+            failed = true;
+        }
+    }
+
+    private static Color StatusColor(string status) => status switch
+    {
+        "Available" => Color.Success,
+        "OutOfOrder" => Color.Error,
+        _ => Color.Warning
+    };
+
+    private static string StatusText(string status) => status switch
+    {
+        "Available" => "Libre",
+        "Charging" => "Cargando",
+        "OutOfOrder" => "Averiado",
+        _ => status
+    };
+}

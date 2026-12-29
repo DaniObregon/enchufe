@@ -6,30 +6,30 @@ using Npgsql;
 
 namespace Enchufe.IntegrationTests;
 
-public class BaseDeDatosTests(ApiFactory factory) : IClassFixture<ApiFactory>
+public class DatabaseTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
     [Fact]
-    public async Task La_migracion_crea_las_tablas_con_los_datos_de_ejemplo()
+    public async Task Migrations_create_the_tables_with_sample_data()
     {
         await using var scope = factory.Services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<EnchufeDbContext>();
 
-        var playa = await db.Estaciones.Include(e => e.Cargadores).SingleAsync(e => e.Nombre == "Castelldefels Playa");
+        var playa = await db.Stations.Include(e => e.Chargers).SingleAsync(e => e.Name == "Castelldefels Playa");
 
-        Assert.Equal(3, playa.Cargadores.Count);
-        Assert.Contains(playa.Cargadores, c => c is { Nombre: "C1", PotenciaKw: 22m, CentimosPorKwh: 45, Estado: EstadoCargador.Libre });
+        Assert.Equal(3, playa.Chargers.Count);
+        Assert.Contains(playa.Chargers, c => c is { Name: "C1", PowerKw: 22m, CentsPerKwh: 45, Status: ChargerStatus.Available });
     }
 
     [Fact]
-    public async Task No_admite_dos_cargadores_con_el_mismo_nombre_en_una_estacion()
+    public async Task Rejects_two_chargers_with_the_same_name_in_a_station()
     {
         await using var scope = factory.Services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<EnchufeDbContext>();
-        db.Cargadores.Add(new Cargador { EstacionId = 1, Nombre = "C1" });
+        db.Chargers.Add(new Charger { StationId = 1, Name = "C1" });
 
         var error = await Assert.ThrowsAsync<DbUpdateException>(() => db.SaveChangesAsync());
 
         var postgres = Assert.IsType<PostgresException>(error.InnerException);
-        Assert.Equal("IX_Cargadores_EstacionId_Nombre", postgres.ConstraintName);
+        Assert.Equal("IX_Chargers_StationId_Name", postgres.ConstraintName);
     }
 }

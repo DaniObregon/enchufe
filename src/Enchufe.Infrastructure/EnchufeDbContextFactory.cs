@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Design;
 namespace Enchufe.Infrastructure;
 
 /// <summary>
-/// Solo la usa <c>dotnet ef</c> para generar migraciones sin arrancar la API. No se conecta a ninguna base de datos.
+/// Used only by <c>dotnet ef</c> to generate migrations without starting the API. It never connects to a database.
 /// </summary>
 internal sealed class EnchufeDbContextFactory : IDesignTimeDbContextFactory<EnchufeDbContext>
 {
