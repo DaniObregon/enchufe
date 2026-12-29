@@ -1,12 +1,14 @@
 using System.Text.Json.Serialization;
 using Enchufe.Api.Estaciones;
 using Enchufe.Infrastructure;
+using Enchufe.Infrastructure.Pagos;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
 builder.AddNpgsqlDbContext<EnchufeDbContext>("enchufedb");
+builder.Services.AddStripe();
 builder.Services.AddOpenApi();
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
