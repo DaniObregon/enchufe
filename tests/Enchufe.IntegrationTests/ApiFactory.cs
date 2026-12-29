@@ -4,7 +4,7 @@ using Testcontainers.PostgreSql;
 
 namespace Enchufe.IntegrationTests;
 
-/// <summary>Arranca la API en memoria contra un Postgres real en Docker.</summary>
+/// <summary>Runs the API in memory against a real Postgres in Docker.</summary>
 public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
     private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:18.6").Build();

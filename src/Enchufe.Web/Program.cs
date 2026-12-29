@@ -1,6 +1,6 @@
 using System.Globalization;
 using Enchufe.Web.Components;
-using Enchufe.Web.Estaciones;
+using Enchufe.Web.Stations;
 using MudBlazor.Services;
 
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo("es-ES");
@@ -14,8 +14,8 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 builder.Services.AddMudServices();
 
-// "api" es el nombre del servicio en el AppHost; Aspire lo resuelve a su dirección real.
-builder.Services.AddHttpClient<EstacionesClient>(http => http.BaseAddress = new Uri("https+http://api"));
+// "api" is the service name in the AppHost; Aspire resolves it to the real address.
+builder.Services.AddHttpClient<StationsClient>(http => http.BaseAddress = new Uri("https+http://api"));
 
 var app = builder.Build();
 

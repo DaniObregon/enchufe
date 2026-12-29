@@ -1,13 +1,13 @@
 @api = https://localhost:7016
 
-### Salud
+### Health
 GET {{api}}/health
 
-### Lista de estaciones
-GET {{api}}/estaciones
+### List stations
+GET {{api}}/stations
 
-### Una estación con sus cargadores
-GET {{api}}/estaciones/1
+### One station with its chargers
+GET {{api}}/stations/1
 
-### Una estación que no existe (404)
-GET {{api}}/estaciones/999
+### Unknown station (404)
+GET {{api}}/stations/999

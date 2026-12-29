@@ -10,9 +10,9 @@ Enchufe is a Blazor web app for charging electric cars: it authorizes a maximum 
 make dev                                                           # API + web + Postgres + Aspire dashboard (login URL is printed); needs Docker
 dotnet build
 dotnet test
-make migration name=NombreDelCambio                                # new EF Core migration (needs the dotnet-ef tool)
+make migration name=NameOfTheChange                                # new EF Core migration (needs the dotnet-ef tool)
 dotnet test tests/Enchufe.UnitTests                                # one project
-dotnet test tests/Enchufe.UnitTests --filter "FullyQualifiedName~CalculadoraImporteTests"   # one class or test
+dotnet test tests/Enchufe.UnitTests --filter "FullyQualifiedName~ChargeAmountCalculatorTests"   # one class or test
 ```
 
 The solution file is `Enchufe.slnx`, not `.sln`.
@@ -28,7 +28,7 @@ Simplified Clean Architecture, with dependencies pointing at the domain:
 
 `Enchufe.AppHost` starts the services and `Enchufe.ServiceDefaults` gives the API and the web telemetry, service discovery, HTTP resilience and the `/health` and `/alive` endpoints, which are mapped only in Development.
 
-In Development the API applies pending EF Core migrations at startup. Sample data lives in `DatosDeEjemplo` and is part of the migrations, so changing it needs a new one. Integration tests use `ApiFactory`, which runs the API against a real Postgres through Testcontainers and needs Docker.
+In Development the API applies pending EF Core migrations at startup. Sample data lives in `SampleData` and is part of the migrations, so changing it needs a new one. Integration tests use `ApiFactory`, which runs the API against a real Postgres through Testcontainers and needs Docker.
 
 ## Aspire 17 specifics
 
@@ -38,5 +38,5 @@ In Development the API applies pending EF Core migrations at startup. Sample dat
 ## Conventions
 
 - Money is `long` euro cents and kWh is `decimal`; never use `double` for either.
-- Domain names, test names, UI text and docs are in Spanish; commit messages are in English.
+- Code, routes, tables, comments, test names and commit messages are in English. UI text and `README.md` are in Spanish, so the web translates API values such as charger status.
 - Each phase of work goes on its own `feature/...` branch and is merged into `main` by pull request.

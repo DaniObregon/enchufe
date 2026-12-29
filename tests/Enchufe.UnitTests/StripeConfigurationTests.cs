@@ -1,4 +1,4 @@
-using Enchufe.Infrastructure.Pagos;
+using Enchufe.Infrastructure.Payments;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Stripe;

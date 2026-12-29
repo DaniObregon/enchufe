@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Enchufe.Api.Estaciones;
+using Enchufe.Api.Stations;
 using Enchufe.Infrastructure;
-using Enchufe.Infrastructure.Pagos;
+using Enchufe.Infrastructure.Payments;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -19,7 +19,7 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 
-    // Solo en desarrollo: crea o actualiza las tablas al arrancar.
+    // Development only: creates or updates the tables at startup.
     await using var scope = app.Services.CreateAsyncScope();
     await scope.ServiceProvider.GetRequiredService<EnchufeDbContext>().Database.MigrateAsync();
 }
@@ -27,6 +27,6 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapDefaultEndpoints();
-app.MapEstaciones();
+app.MapStations();
 
 app.Run();

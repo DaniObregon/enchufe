@@ -11,8 +11,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Enchufe.Infrastructure.Migrations
 {
     [DbContext(typeof(EnchufeDbContext))]
-    [Migration("20261228151400_EstacionesYCargadores")]
-    partial class EstacionesYCargadores
+    [Migration("20261229110813_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,7 +24,7 @@ namespace Enchufe.Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Enchufe.Domain.Cargador", b =>
+            modelBuilder.Entity("Enchufe.Domain.Charger", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -32,91 +32,91 @@ namespace Enchufe.Infrastructure.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<long>("CentimosPorKwh")
+                    b.Property<long>("CentsPerKwh")
                         .HasColumnType("bigint");
 
-                    b.Property<int>("EstacionId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Estado")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)");
-
-                    b.Property<string>("Nombre")
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
-                    b.Property<decimal>("PotenciaKw")
+                    b.Property<decimal>("PowerKw")
                         .HasPrecision(5, 1)
                         .HasColumnType("numeric(5,1)");
 
+                    b.Property<int>("StationId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("EstacionId", "Nombre")
+                    b.HasIndex("StationId", "Name")
                         .IsUnique();
 
-                    b.ToTable("Cargadores");
+                    b.ToTable("Chargers");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            CentimosPorKwh = 45L,
-                            EstacionId = 1,
-                            Estado = "Libre",
-                            Nombre = "C1",
-                            PotenciaKw = 22m
+                            CentsPerKwh = 45L,
+                            Name = "C1",
+                            PowerKw = 22m,
+                            StationId = 1,
+                            Status = "Available"
                         },
                         new
                         {
                             Id = 2,
-                            CentimosPorKwh = 59L,
-                            EstacionId = 1,
-                            Estado = "Libre",
-                            Nombre = "C2",
-                            PotenciaKw = 50m
+                            CentsPerKwh = 59L,
+                            Name = "C2",
+                            PowerKw = 50m,
+                            StationId = 1,
+                            Status = "Available"
                         },
                         new
                         {
                             Id = 3,
-                            CentimosPorKwh = 39L,
-                            EstacionId = 1,
-                            Estado = "Libre",
-                            Nombre = "C3",
-                            PotenciaKw = 7.4m
+                            CentsPerKwh = 39L,
+                            Name = "C3",
+                            PowerKw = 7.4m,
+                            StationId = 1,
+                            Status = "Available"
                         },
                         new
                         {
                             Id = 4,
-                            CentimosPorKwh = 45L,
-                            EstacionId = 2,
-                            Estado = "Libre",
-                            Nombre = "C1",
-                            PotenciaKw = 22m
+                            CentsPerKwh = 45L,
+                            Name = "C1",
+                            PowerKw = 22m,
+                            StationId = 2,
+                            Status = "Available"
                         },
                         new
                         {
                             Id = 5,
-                            CentimosPorKwh = 39L,
-                            EstacionId = 2,
-                            Estado = "Averiado",
-                            Nombre = "C2",
-                            PotenciaKw = 7.4m
+                            CentsPerKwh = 39L,
+                            Name = "C2",
+                            PowerKw = 7.4m,
+                            StationId = 2,
+                            Status = "OutOfOrder"
                         },
                         new
                         {
                             Id = 6,
-                            CentimosPorKwh = 59L,
-                            EstacionId = 3,
-                            Estado = "Libre",
-                            Nombre = "C1",
-                            PotenciaKw = 50m
+                            CentsPerKwh = 59L,
+                            Name = "C1",
+                            PowerKw = 50m,
+                            StationId = 3,
+                            Status = "Available"
                         });
                 });
 
-            modelBuilder.Entity("Enchufe.Domain.Estacion", b =>
+            modelBuilder.Entity("Enchufe.Domain.Station", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -124,65 +124,65 @@ namespace Enchufe.Infrastructure.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Direccion")
+                    b.Property<string>("Address")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
-                    b.Property<double>("Latitud")
+                    b.Property<double>("Latitude")
                         .HasColumnType("double precision");
 
-                    b.Property<double>("Longitud")
+                    b.Property<double>("Longitude")
                         .HasColumnType("double precision");
 
-                    b.Property<string>("Nombre")
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Estaciones");
+                    b.ToTable("Stations");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            Direccion = "Passeig Marítim, 100, Castelldefels",
-                            Latitud = 41.265599999999999,
-                            Longitud = 1.9756,
-                            Nombre = "Castelldefels Playa"
+                            Address = "Passeig Marítim, 100, Castelldefels",
+                            Latitude = 41.265599999999999,
+                            Longitude = 1.9756,
+                            Name = "Castelldefels Playa"
                         },
                         new
                         {
                             Id = 2,
-                            Direccion = "Carrer de Sants, 50, Barcelona",
-                            Latitud = 41.375700000000002,
-                            Longitud = 2.141,
-                            Nombre = "Barcelona Sants"
+                            Address = "Carrer de Sants, 50, Barcelona",
+                            Latitude = 41.375700000000002,
+                            Longitude = 2.141,
+                            Name = "Barcelona Sants"
                         },
                         new
                         {
                             Id = 3,
-                            Direccion = "Avinguda Diagonal, 210, Barcelona",
-                            Latitud = 41.404499999999999,
-                            Longitud = 2.1890000000000001,
-                            Nombre = "Barcelona Glòries"
+                            Address = "Avinguda Diagonal, 210, Barcelona",
+                            Latitude = 41.404499999999999,
+                            Longitude = 2.1890000000000001,
+                            Name = "Barcelona Glòries"
                         });
                 });
 
-            modelBuilder.Entity("Enchufe.Domain.Cargador", b =>
+            modelBuilder.Entity("Enchufe.Domain.Charger", b =>
                 {
-                    b.HasOne("Enchufe.Domain.Estacion", null)
-                        .WithMany("Cargadores")
-                        .HasForeignKey("EstacionId")
+                    b.HasOne("Enchufe.Domain.Station", null)
+                        .WithMany("Chargers")
+                        .HasForeignKey("StationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Enchufe.Domain.Estacion", b =>
+            modelBuilder.Entity("Enchufe.Domain.Station", b =>
                 {
-                    b.Navigation("Cargadores");
+                    b.Navigation("Chargers");
                 });
 #pragma warning restore 612, 618
         }
